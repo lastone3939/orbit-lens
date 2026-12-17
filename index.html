@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B2330" />
+    <link rel="icon" href="data:," />
+    <title>軌道計測室 | Roulette Lab</title>
+    <script type="module" crossorigin src="./assets/index-OBuM4rCr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DpF-rzXq.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg
+          viewBox="0 0 40 40"
+          width="38"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="20" cy="20" r="17" stroke-dasharray="2 3.34" />
+          <circle cx="20" cy="20" r="11" />
+          <circle cx="30" cy="15" r="4" fill="#40D4BD" stroke="#0B2330" />
+        </svg>
+        <h1>軌道計測室</h1>
+        <small id="mode">実験卓専用</small>
+      </header>
+      <section id="setup">
+        <h2>撮影の準備</h2>
+        <p>
+          卓の斜め上からiPhoneを固定し、白い球の走路と緑の0が画面に収まるようにします。
+        </p>
+        <label
+          >映像の入力<select id="source">
+            <option value="camera">背面カメラ</option>
+            <option value="file">許諾済み動画</option>
+            <option value="synthetic">合成試験</option>
+          </select></label
+        >
+        <input type="file" id="file" accept="video/*" hidden /><label
+          id="filekind"
+          hidden
+          ><input
+            type="checkbox"
+            id="generated"
+          />合成した試験動画として記録</label
+        >
+        <label
+          >撮影設定<select id="quality">
+            <option>1080p・60fps</option>
+            <option>720p・60fps</option>
+            <option>1080p・30fps</option>
+          </select></label
+        >
+        <label
+          >計測時間<select id="duration">
+            <option value="10">10秒の事前診断</option>
+            <option value="45">45秒の軌道記録</option>
+            <option value="1200">20分の連続試験</option>
+            <option value="custom">模擬締切を指定</option>
+          </select></label
+        >
+        <div id="timing" hidden>
+          <p>開始からの予定と校正済みの余裕を入力（ms）</p>
+          <label>早い終了見込<input type="number" id="early" /></label
+          ><label>遅延 p99<input type="number" id="latency" /></label
+          ><label>同期余裕<input type="number" id="sync" /></label>
+        </div>
+        <details>
+          <summary>卓・収録条件と音声</summary>
+          <label
+            >方式<select id="mechanism">
+              <option value="unknown">未確認</option>
+              <option value="single">単一ゼロ・標準37枠</option>
+              <option value="variable">可変減速</option>
+              <option value="random">乱数方式</option>
+              <option value="other">別配列・00・000</option>
+            </select></label
+          >
+          <label>卓 ID<input id="wheel" maxlength="48" /></label
+          ><label>球 ID<input id="ball" maxlength="48" /></label
+          ><label
+            >収録条件<input id="notes" placeholder="投球者・照明・距離など"
+          /></label>
+          <label id="microw"
+            ><input id="mic" type="checkbox" />マイクを許可して音量を記録</label
+          >
+        </details>
+        <label id="permit"
+          ><input
+            type="checkbox"
+            id="consent"
+          />無賭金で撮影・解析の許諾があります</label
+        >
+        <button id="open">背面カメラを開く</button>
+        <p class="fine">
+          映像・音声は保存も送信もしません。数値ログはこの端末内に保存します。
+        </p>
+      </section>
+      <section id="live" hidden>
+        <strong id="status"></strong>
+        <div id="view">
+          <video muted playsinline></video><canvas id="overlay"></canvas>
+        </div>
+        <div id="readings"></div>
+        <div id="align">
+          <p id="help"></p>
+          <div class="pair">
+            <button class="ghost" id="manual">8点で調整</button
+            ><button id="go">計測開始</button>
+          </div>
+        </div>
+        <p id="notice"></p>
+      </section>
+      <button id="stop" hidden>停止</button>
+      <div id="message" role="status"></div>
+      <section id="result" hidden>
+        <h2 id="title"></h2>
+        <div id="summary"></div>
+        <button id="again">次の計測へ</button>
+      </section>
+      <details id="archive">
+        <summary>端末内の記録 <span id="count"></span></summary>
+        <div id="logs"></div>
+      </details>
+      <footer>研究用 ｜ 軌道のみ・着地予測なし</footer>
+    </main>
+  </body>
+</html>
