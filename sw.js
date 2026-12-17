@@ -1,6 +1,6 @@
 
-const key='orbit-lens-v2-'+"9a257f2e7b90a34d"
-const files=["index.html","level.js","mark.svg","apple-touch-icon.png","app.webmanifest","assets/index-8gHWArCy.js","assets/index-m89O8o_j.css","assets/worker-BqWqZR3X.js","type/barlow-700-normal.woff2","type/barlow-900-italic.woff2"]
+const key='orbit-lens-v2-'+"ed15ad35f5be3689"
+const files=["index.html","level.js","mark.svg","apple-touch-icon.png","app.webmanifest","assets/index-CU7P5Iqz.css","assets/index-DxD3ZLqM.js","assets/worker-BqWqZR3X.js","type/barlow-700-normal.woff2","type/barlow-900-italic.woff2"]
 const root=self.registration.scope
 const url=p=>new URL(p,root).href
 self.addEventListener('install',event=>event.waitUntil((async()=>{
