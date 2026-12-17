@@ -1,135 +1,85 @@
 <!doctype html>
-<html lang="ja">
-  <head>
-    <meta name="robots" content="noindex,nofollow">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#0B2330" />
-    <link rel="icon" href="data:," />
-    <title>軌道計測室 | Roulette Lab</title>
-    <script type="module" crossorigin src="./assets/index-OBuM4rCr.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DpF-rzXq.css">
-  </head>
-  <body>
-    <main>
-      <header>
-        <svg
-          viewBox="0 0 40 40"
-          width="38"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <circle cx="20" cy="20" r="17" stroke-dasharray="2 3.34" />
-          <circle cx="20" cy="20" r="11" />
-          <circle cx="30" cy="15" r="4" fill="#40D4BD" stroke="#0B2330" />
-        </svg>
-        <h1>軌道計測室</h1>
-        <small id="mode">実験卓専用</small>
-      </header>
-      <section id="setup">
-        <h2>撮影の準備</h2>
-        <p>
-          卓の斜め上からiPhoneを固定し、白い球の走路と緑の0が画面に収まるようにします。
-        </p>
-        <label
-          >映像の入力<select id="source">
-            <option value="camera">背面カメラ</option>
-            <option value="file">許諾済み動画</option>
-            <option value="synthetic">合成試験</option>
-          </select></label
-        >
-        <input type="file" id="file" accept="video/*" hidden /><label
-          id="filekind"
-          hidden
-          ><input
-            type="checkbox"
-            id="generated"
-          />合成した試験動画として記録</label
-        >
-        <label
-          >撮影設定<select id="quality">
-            <option>1080p・60fps</option>
-            <option>720p・60fps</option>
-            <option>1080p・30fps</option>
-          </select></label
-        >
-        <label
-          >計測時間<select id="duration">
-            <option value="10">10秒の事前診断</option>
-            <option value="45">45秒の軌道記録</option>
-            <option value="1200">20分の連続試験</option>
-            <option value="custom">模擬締切を指定</option>
-          </select></label
-        >
-        <div id="timing" hidden>
-          <p>開始からの予定と校正済みの余裕を入力（ms）</p>
-          <label>早い終了見込<input type="number" id="early" /></label
-          ><label>遅延 p99<input type="number" id="latency" /></label
-          ><label>同期余裕<input type="number" id="sync" /></label>
-        </div>
-        <details>
-          <summary>卓・収録条件と音声</summary>
-          <label
-            >方式<select id="mechanism">
-              <option value="unknown">未確認</option>
-              <option value="single">単一ゼロ・標準37枠</option>
-              <option value="variable">可変減速</option>
-              <option value="random">乱数方式</option>
-              <option value="other">別配列・00・000</option>
-            </select></label
-          >
-          <label>卓 ID<input id="wheel" maxlength="48" /></label
-          ><label>球 ID<input id="ball" maxlength="48" /></label
-          ><label
-            >収録条件<input id="notes" placeholder="投球者・照明・距離など"
-          /></label>
-          <label id="microw"
-            ><input id="mic" type="checkbox" />マイクを許可して音量を記録</label
-          >
-        </details>
-        <label id="permit"
-          ><input
-            type="checkbox"
-            id="consent"
-          />無賭金で撮影・解析の許諾があります</label
-        >
-        <button id="open">背面カメラを開く</button>
-        <p class="fine">
-          映像・音声は保存も送信もしません。数値ログはこの端末内に保存します。
-        </p>
-      </section>
-      <section id="live" hidden>
-        <strong id="status"></strong>
-        <div id="view">
-          <video muted playsinline></video><canvas id="overlay"></canvas>
-        </div>
-        <div id="readings"></div>
-        <div id="align">
-          <p id="help"></p>
-          <div class="pair">
-            <button class="ghost" id="manual">8点で調整</button
-            ><button id="go">計測開始</button>
-          </div>
-        </div>
-        <p id="notice"></p>
-      </section>
-      <button id="stop" hidden>停止</button>
-      <div id="message" role="status"></div>
-      <section id="result" hidden>
-        <h2 id="title"></h2>
-        <div id="summary"></div>
-        <button id="again">次の計測へ</button>
-      </section>
-      <details id="archive">
-        <summary>端末内の記録 <span id="count"></span></summary>
-        <div id="logs"></div>
-      </details>
-      <footer>研究用 ｜ 軌道のみ・着地予測なし</footer>
-    </main>
-  </body>
-</html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="./mark.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./app.webmanifest"><title>ORBIT LENS ｜ ルーレット軌道計測</title>
+  <script type="module" crossorigin src="./assets/index-8gHWArCy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-m89O8o_j.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l1.5-2h7L17 6h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3Z"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="setting" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="secure" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+</defs></svg>
+<main>
+<header><div class="brand"><img src="./mark.svg" alt="">ORBIT<i>LENS</i></div>
+<button id="historyBtn" class="bare"><svg><use href="#history"/></svg>記録 <span id="badge"></span></button></header>
+<div id="message" role="alert"></div>
+<section id="setup">
+<div class="hero">
+<canvas id="cover" aria-hidden="true"></canvas>
+<div class="caption"><div class="kicker"><b></b>ROULETTE TRACKER</div><h1>ルーレット軌道計測</h1></div>
+</div>
+<div class="desk">
+<select id="source" aria-label="映像の入力" class="sr"><option value="camera">背面カメラ</option><option value="file">許諾済み動画</option><option value="synthetic">合成試験</option></select>
+<div class="switch" id="sources" role="group" aria-label="映像の入力">
+<button data-source="camera"><svg><use href="#camera"/></svg>カメラ</button><button data-source="file"><svg><use href="#film"/></svg>動画</button><button data-source="synthetic"><svg><use href="#lab"/></svg>合成試験</button></div>
+<div id="filekind" hidden><input type="file" id="file" accept="video/*"><label><input type="checkbox" id="generated">合成した試験動画として記録</label></div>
+<div class="two">
+<label class="choice">撮影アングル<select id="angle"><option value="side">斜め横から</option><option value="top">真上から</option></select></label>
+<label class="choice">計測時間<select id="duration"><option value="10">10秒</option><option value="45">45秒</option><option value="1200">20分</option><option value="custom">模擬締切</option></select></label>
+</div>
+<p id="tip"></p>
+<div id="timing" hidden><p>開始からの予定と校正済みの余裕を入力（ms）</p><label>早い終了見込<input type="number" id="early"></label><label>遅延 p99<input type="number" id="latency"></label><label>同期余裕<input type="number" id="sync"></label></div>
+<details id="settings"><summary><svg><use href="#setting"/></svg>計測設定<span id="settingsNote">1080p / 60 fps</span></summary>
+<label>撮影設定<select id="quality"><option>1080p・60fps</option><option>720p・60fps</option><option>1080p・30fps</option></select></label>
+<label>卓の方式<select id="mechanism"><option value="unknown">未確認</option><option value="single">単一ゼロ・標準37枠</option><option value="variable">可変減速</option><option value="random">乱数方式</option><option value="other">別配列・00・000</option></select></label>
+<label>卓 ID<input id="wheel" maxlength="48"></label><label>球 ID<input id="ball" maxlength="48"></label><label>収録条件<input id="notes" placeholder="投球者・照明・距離など"></label>
+<label id="microw"><input id="mic" type="checkbox">マイクで音量を記録（任意）</label>
+</details>
+<label id="permit"><input type="checkbox" id="consent">無賭金で、撮影・解析の許諾があります</label>
+<button id="open" class="primary"><span id="openText">背面カメラを開く</span><svg><use href="#next"/></svg></button>
+<p class="fine"><svg><use href="#secure"/></svg>映像・音声は送信せず端末内で解析</p>
+</div></section>
+<section id="live" hidden>
+<div class="livehead"><div class="brand"><img src="./mark.svg" alt="">ORBIT<i>LENS</i></div><strong id="mode"></strong><output id="clock"></output></div>
+<div class="stage"><div id="view"><video playsinline muted></video><canvas id="overlay"></canvas></div></div>
+<div class="deck">
+<strong id="status"></strong>
+<div id="readings" hidden>
+<div class="gauges">
+<article><div class="tag"><i></i> 球 <span>BALL</span></div><div class="rpm"><b id="ballRpm">—</b><small>rpm</small></div><div id="ballMotion"></div></article>
+<article><div class="tag"><i></i> 回転盤 <span>WHEEL</span></div><div class="rpm"><b id="wheelRpm">—</b><small>rpm</small></div><div id="wheelMotion"></div></article>
+</div>
+<canvas id="chart" width="900" height="140" aria-label="直近5秒の回転数の推移"></canvas><p id="fps"></p>
+</div>
+<div id="align">
+<div class="switch"><button id="outside">① 球の走路</button><button id="inside">② 番号盤</button></div>
+<p id="help"></p>
+<details id="fineTune"><summary>角度の微調整・8点校正</summary>
+<div id="poseFields"><label>傾き<input id="tilt" type="range" min="-30" max="30" step=".5"><output id="tiltValue"></output></label><label>遠近<input id="depth" type="range" min="0" max="50" step="1"><output id="depthValue"></output></label>
+<p>輪の中の白い小点を、同じ高さの面で見た回転中心に合わせます。位置が不明な場合は参考値です。</p></div>
+<div class="pair"><button id="manual">8点で指定</button><button id="undo" hidden>1点戻す</button><button id="resetPose">リセット</button></div></details>
+</div>
+<p id="notice"></p>
+</div></section>
+<div id="actions" hidden><button id="stop" hidden>停止</button><button class="primary" id="go" hidden>計測開始<svg><use href="#next"/></svg></button></div>
+<section id="result" hidden>
+<div class="kicker"><b></b>SESSION REPORT</div>
+<h2 id="title"></h2><div id="report"></div>
+<div id="summary"></div>
+<div class="pair"><button id="share">結果画像を保存</button><button id="sendCard" hidden>共有する</button></div><button id="again" class="primary">次の計測へ<svg><use href="#next"/></svg></button>
+</section>
+<details id="archive"><summary><svg><use href="#history"/></svg>端末内の記録 <span id="count"></span></summary><div id="logs"></div></details>
+<footer><span>研究用・着地予測なし</span><span id="offline">ORBIT LENS / 02</span></footer>
+</main></body></html>
